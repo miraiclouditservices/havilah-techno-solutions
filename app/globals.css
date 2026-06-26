@@ -1,26 +1,177 @@
-@import "tailwindcss";
-
+/* =====================================================
+   DESIGN SYSTEM — COLOR TOKENS
+   ===================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Legacy palette (used by components) */
+  --primary:      #0d6efd;
+  --primary-dark: #0a58ca;
+  --secondary:    #6c757d;
+  --accent:       #00c9a7;
+  --dark:         #1a1a2e;
+  --darker:       #16213e;
+  --light:        #f8f9fa;
+  --white:        #ffffff;
+  --gradient:     linear-gradient(135deg, #0d6efd 0%, #00c9a7 100%);
+  --shadow:       0 5px 15px rgba(0, 0, 0, 0.1);
+  --shadow-lg:    0 10px 40px rgba(0, 0, 0, 0.2);
+  --border-radius: 15px;
+  --transition:   all 0.3s ease;
+
+  /* Brand semantic aliases */
+  --bg-app:        #F9F7F3;   /* Main page background (cream)  */
+  --bg-card:       #FFFFFF;   /* Card / surface background     */
+  --bg-dark:       #1a1a2e;   /* Footer / dark sections        */
+  --text-heading:  #1a1a2e;   /* Main heading text             */
+  --text-primary:  #333333;   /* Primary body text             */
+  --text-secondary:#6c757d;   /* Secondary / muted text        */
+  --border:        #e9ecef;   /* Border / divider              */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =====================================================
+   RESET
+   ===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar        { width: 6px; }
+::-webkit-scrollbar-track  { background: var(--bg-app); }
+::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* =====================================================
+   TYPOGRAPHY UTILITIES
+   ===================================================== */
+.section-padding {
+  padding: 100px 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.section-description {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+.btn-primary-custom {
+  background: var(--gradient);
+  border: none;
+  padding: 13px 34px;
+  border-radius: 50px;
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary-custom::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #00c9a7 0%, #0d6efd 100%);
+  transition: var(--transition);
+  z-index: -1;
+}
+
+.btn-primary-custom:hover::before { left: 0; }
+
+.btn-primary-custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(13, 110, 253, 0.35);
+  color: #FFFFFF;
+}
+
+.btn-outline-custom {
+  border: 1.5px solid var(--border);
+  padding: 11px 32px;
+  border-radius: 50px;
+  color: var(--text-primary);
+  font-weight: 600;
+  background: var(--bg-card);
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-outline-custom:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(13, 110, 253, 0.25);
+}
+
+/* =====================================================
+   CARDS
+   ===================================================== */
+a { text-decoration: none; }
+.card-custom {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.card-custom:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+  .section-title   { font-size: 1.8rem; }
+  .section-padding { padding: 60px 0; }
+  .section-description { font-size: 0.95rem; }
+}
+
+@media (max-width: 576px) {
+  .section-title { font-size: 1.5rem; }
+  .btn-primary-custom,
+  .btn-outline-custom { padding: 10px 22px; font-size: 0.875rem; }
 }
